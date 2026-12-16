@@ -1,17 +1,22 @@
+# Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
 version: 2
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: monthly
 updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: monthly
-
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: monthly
-      time: "23:00"
-      timezone: Europe/London
-    open-pull-requests-limit: 10
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
+- package-ecosystem: github-actions
+  directory: /
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: npm
+  directory: /
+  open-pull-requests-limit: 10
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
